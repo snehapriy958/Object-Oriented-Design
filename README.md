@@ -9,17 +9,47 @@
 
 An implementation-first collection of twenty Python systems. Each project turns a familiar product or data-structure problem into explicit models, behaviors, invariants, tests, and documented trade-offs.
 
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![System designs: 20](https://img.shields.io/badge/system_designs-20-22D3EE)](#03-system-design-catalogue)
+[![Unit tests: 405](https://img.shields.io/badge/unit_tests-405_recorded-10B981)](#09-testing-and-reliability)
+[![Documented interview Q&As: 1,244](https://img.shields.io/badge/interview_Q%26A-1%2C244-A78BFA)](#13-technical-interview-preparation)
+[![Proposed MIT license](https://img.shields.io/badge/license-MIT_proposed-94A3B8)](#16-footer)
+[![GitHub Actions CI](https://github.com/snehapriy958/Object-Oriented-Design/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/snehapriy958/Object-Oriented-Design/actions/workflows/ci.yml)
+
+System, test, and interview badges are static local audit counts; the CI badge is live GitHub Actions status. No successful remote workflow run is claimed before the workflow is published and runs.
+
 [Systems](#03-system-design-catalogue) · [Foundations](#04-engineering-foundations) · [Patterns](#05-design-pattern-atlas) · [Testing](#09-testing-and-reliability) · [Getting started](#11-getting-started)
 
 </div>
 
 ---
 
-## 01. Hero Section
+## 01. Repository Overview
 
-This repository is an engineering study portfolio by **Sneha Kumari**. It focuses on object-oriented programming (OOP), low-level design (LLD), practical data structures, concurrency boundaries, and behavioral verification. Systems are independent educational implementations using Python's standard library; they are not production services or hardware controllers.
+This portfolio by **Sneha Kumari** explores object-oriented programming (OOP), low-level design (LLD), practical data structures, concurrency boundaries, and behavioral verification. The systems are independent educational implementations using Python's standard library; they are not production services or hardware controllers.
 
-![Blueprint-style class relationships and repository identity](assets/readme/hero-banner.svg)
+### Quick start
+
+Python **3.10 or newer** is required. From a project directory, run its demo and tests; from the repository root, the shared test runner executes all twenty suites independently.
+
+**Bash**
+
+```bash
+python3 scripts/run_all_tests.py
+(cd lru-cache && python3 main.py && python3 -m unittest discover -s tests -v)
+```
+
+**PowerShell**
+
+```powershell
+python .\scripts\run_all_tests.py
+Push-Location .\lru-cache
+python .\main.py
+python -m unittest discover -s tests -v
+Pop-Location
+```
+
+See [Getting started](#11-getting-started) for clone instructions and per-system commands.
 
 ## 02. Engineering at a Glance
 
@@ -28,7 +58,8 @@ This repository is an engineering study portfolio by **Sneha Kumari**. It focuse
 | Audit measure | Verified value | How it was counted |
 |---|---:|---|
 | Implemented systems | 20 | Twenty project directories listed below |
-| Python files | 60 | All `.py` files under those project folders, including `main.py` and tests |
+| Python files in systems | 60 | All `.py` files under the 20 project folders, including `main.py` and tests |
+| Repository-wide Python files | 62 | The 60 system files plus the SVG generator and cross-platform test runner |
 | Test files | 20 | One `tests/test_*.py` file per project |
 | Collected / passing tests | 405 / 405 | Each project's `unittest` discovery command was run independently |
 | Documented interview Q&As | 1,244 | Numbered question entries matching the repository README question format |
@@ -36,6 +67,8 @@ This repository is an engineering study portfolio by **Sneha Kumari**. It focuse
 | Projects with threaded synchronization code | 12 | Source imports `threading` or `queue`; listed in the concurrency section |
 | Projects with complexity analysis | 20 | Each project README contains a dedicated complexity section |
 | Projects with Mermaid architecture diagrams | 20 | Each project README contains Mermaid diagrams |
+| README files | 21 | Twenty project READMEs plus this root README |
+| Project documentation sections | 460 | Twenty project READMEs × 23 numbered sections |
 
 Counts reflect the working tree audit and test run performed for this README. Test totals do not imply a coverage percentage. Interview entries are documentation counts, not a measure of interview readiness.
 
@@ -176,6 +209,12 @@ To reproduce a project suite, use the command in [Getting started](#11-getting-s
 │       ├── solid-principles.svg
 │       ├── system-catalogue.svg
 │       └── testing-strategy.svg
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── LICENSE
+├── scripts/
+│   └── run_all_tests.py
 ├── atm-system/
 ├── car-rental-system/
 ├── chess/
@@ -202,6 +241,8 @@ Every system folder contains its own Python implementation, executable demonstra
 
 ## 11. Getting Started
 
+**Minimum supported version:** Python 3.10. The floor follows type syntax and standard-library APIs used by the implementations; the complete source tree parses at the Python 3.10 grammar level. The current local verification interpreter is Python 3.13.14.
+
 ### Clone and run
 
 ```powershell
@@ -210,7 +251,7 @@ Set-Location 'Object-Oriented-Design'
 python --version
 ```
 
-The projects use Python 3 and the standard library; no package installation is required. From the repository root, run a demonstration or test suite by entering its folder:
+The projects use the Python standard library; no package installation is required. From the repository root, run an individual demonstration or test suite by entering its folder:
 
 ```powershell
 Set-Location .\lru-cache
@@ -221,27 +262,15 @@ Set-Location ..
 
 Replace `lru-cache` with any catalogue directory. The checked-in demonstrations are each named `main.py`.
 
-### Run every test suite
+### Run every test suite independently
 
-From the repository root in PowerShell:
+Run from the repository root on Bash, PowerShell, Windows, Linux, or macOS:
 
-```powershell
-$projects = @(
-  'parking-lot-system', 'library-management-system', 'lru-cache', 'vending-machine',
-  'tic-tac-toe', 'snake-and-ladder', 'logger-system', 'notification-system',
-  'elevator-system', 'atm-system', 'splitwise', 'movie-ticket-booking',
-  'food-delivery-system', 'car-rental-system', 'rate-limiter', 'lfu-cache',
-  'chess', 'ride-booking-system', 'in-memory-file-system', 'task-scheduler'
-)
-foreach ($project in $projects) {
-  Push-Location $project
-  python -m unittest discover -s tests -v
-  if ($LASTEXITCODE -ne 0) { throw "Tests failed in $project" }
-  Pop-Location
-}
+```text
+python scripts/run_all_tests.py
 ```
 
-The per-project command matches the independent discovery runs used for the verified test total. The loop exits when a suite fails.
+The runner uses the current interpreter (`sys.executable`), launches one `unittest` subprocess per system with that system as its working directory, enforces a per-suite timeout, and prints actual per-system and aggregate counts. Pass `--timeout-seconds 900` to change the default 600-second limit.
 
 ### Regenerate the portfolio SVGs
 
@@ -295,5 +324,7 @@ The goal is not to use every pattern. It is to make the rules visible, keep inva
 
 **The System Design Engineering Lab**<br>
 *Design. Build. Test. Engineer.*
+
+**License proposal:** A [proposed MIT `LICENSE`](LICENSE) is prepared for review with copyright year 2026. The proposed license has not been approved or published; do not treat it as the repository's effective license yet. The badge above is explicitly marked proposed.
 
 </div>
