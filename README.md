@@ -13,10 +13,10 @@ An implementation-first collection of twenty Python systems. Each project turns 
 [![System designs: 20](https://img.shields.io/badge/system_designs-20-22D3EE)](#03-system-design-catalogue)
 [![Unit tests: 405](https://img.shields.io/badge/unit_tests-405_recorded-10B981)](#09-testing-and-reliability)
 [![Documented interview Q&As: 1,244](https://img.shields.io/badge/interview_Q%26A-1%2C244-A78BFA)](#13-technical-interview-preparation)
-[![Proposed MIT license](https://img.shields.io/badge/license-MIT_proposed-94A3B8)](#16-footer)
+[![MIT License](https://img.shields.io/badge/license-MIT-94A3B8)](LICENSE)
 [![GitHub Actions CI](https://github.com/snehapriy958/Object-Oriented-Design/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/snehapriy958/Object-Oriented-Design/actions/workflows/ci.yml)
 
-System, test, and interview badges are static local audit counts; the CI badge is live GitHub Actions status. No successful remote workflow run is claimed before the workflow is published and runs.
+System, test, and interview badges are static local audit counts; the CI badge is live GitHub Actions status. The [verified workflow run](https://github.com/snehapriy958/Object-Oriented-Design/actions/runs/50498311161) completed successfully across all eight matrix jobs.
 
 [Systems](#03-system-design-catalogue) · [Foundations](#04-engineering-foundations) · [Patterns](#05-design-pattern-atlas) · [Testing](#09-testing-and-reliability) · [Getting started](#11-getting-started)
 
@@ -70,7 +70,7 @@ See [Getting started](#11-getting-started) for clone instructions and per-system
 | README files | 21 | Twenty project READMEs plus this root README |
 | Project documentation sections | 460 | Twenty project READMEs × 23 numbered sections |
 
-Counts reflect the working tree audit and test run performed for this README. Test totals do not imply a coverage percentage. Interview entries are documentation counts, not a measure of interview readiness.
+The 405-test figure is the historical local audit result across the twenty independent suites. The live CI badge reflects the latest GitHub Actions result; the verified run above passed eight matrix jobs. No remote aggregate test count is inferred from the job status. Test totals do not imply a coverage percentage. Interview entries are documentation counts, not a measure of interview readiness.
 
 **Engineering capabilities represented:** domain modeling, finite-state workflows, pricing and allocation policies, graph traversal, interval optimization, linked-structure caches, event publication, bounded queues, idempotency, synchronization, failure handling, deterministic clocks, and invariant-oriented tests.
 
@@ -186,7 +186,16 @@ These are asymptotic costs under the data structures and assumptions in the impl
 
 ![Testing progression and test-run result](assets/readme/testing-strategy.svg)
 
-The audit ran `python -m unittest discover -s tests -v` from each of the 20 project directories. **405 tests passed, none failed.** Tests include domain behavior, invalid input, boundary conditions, lifecycle transitions, data-structure invariants, and—within the 12 synchronized systems—selected concurrent operations. Seeded model tests are used where a simple reference implementation can check many operations deterministically.
+The historical local audit ran `python -m unittest discover -s tests -v` from each of the 20 project directories: **405 tests passed, none failed**. Separately, the [verified GitHub Actions run](https://github.com/snehapriy958/Object-Oriented-Design/actions/runs/50498311161) completed all eight jobs successfully. The jobs ran the independent system suites and repository compilation on both Ubuntu and Windows:
+
+| Python version | Ubuntu | Windows |
+|---|---|---|
+| 3.10 | Passed | Passed |
+| 3.11 | Passed | Passed |
+| 3.12 | Passed | Passed |
+| 3.13 | Passed | Passed |
+
+Tests include domain behavior, invalid input, boundary conditions, lifecycle transitions, data-structure invariants, and—within the 12 synchronized systems—selected concurrent operations. Seeded model tests are used where a simple reference implementation can check many operations deterministically.
 
 To reproduce a project suite, use the command in [Getting started](#11-getting-started). The count is a run result; this repository has not been audited for a coverage percentage, mutation score, or formal proof.
 
@@ -325,6 +334,6 @@ The goal is not to use every pattern. It is to make the rules visible, keep inva
 **The System Design Engineering Lab**<br>
 *Design. Build. Test. Engineer.*
 
-**License proposal:** A [proposed MIT `LICENSE`](LICENSE) is prepared for review with copyright year 2026. The proposed license has not been approved or published; do not treat it as the repository's effective license yet. The badge above is explicitly marked proposed.
+**License:** This repository is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Sneha Kumari.
 
 </div>
